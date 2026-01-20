@@ -1,0 +1,39 @@
+# --- Core Framework ---
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-dotenv>=1.0.1
+python-multipart>=0.0.7  # Cần thiết để upload file qua FastAPI
+
+# --- RAG & AI Framework (LlamaIndex v0.10+) ---
+llama-index>=0.10.0
+llama-index-core>=0.10.0
+llama-index-vector-stores-chroma>=0.1.0
+llama-index-embeddings-huggingface>=0.1.0
+llama-index-llms-openai>=0.1.0  # Cần thiết ngay cả khi dùng Mock để tránh lỗi import
+llama-index-readers-file>=0.1.0
+
+# --- LangChain (Hỗ trợ phụ trợ nếu dùng) ---
+langchain>=0.1.0
+langchain-community>=0.0.10
+
+# --- Vector Database ---
+chromadb>=0.4.22
+
+# --- Machine Learning & Embeddings ---
+torch>=2.1.0 --index-url https://download.pytorch.org/whl/cpu
+transformers>=4.37.0
+sentence-transformers>=2.3.0
+scikit-learn>=1.4.0
+numpy>=1.26.0
+pandas>=2.2.0
+tiktoken>=0.6.0  # Tokenizer
+onnxruntime>=1.17.0  # ChromaDB thường dùng cái này
+
+# --- Utilities & Logging ---
+colorlog>=6.8.0
+httpx>=0.26.0
+pydantic>=2.6.0
+requests>=2.31.0
+
+# --- Packaging (Dùng để build exe) ---
+pyinstaller>=6.3.0

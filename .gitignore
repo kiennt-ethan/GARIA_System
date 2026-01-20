@@ -1,0 +1,6 @@
+GARIA_Released/
+*.exe
+*.dll
+*.pyd
+__pycache__/
+venv/
