@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import 'katex/dist/katex.min.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  background-color: #050505;
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+/* Custom Scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glassmorphism HUD */
+.glass-hud {
+  background: rgba(18, 18, 24, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Animations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* --- CUSTOM SCROLLBAR (Đen Trong Suốt) --- */
+/* Dành cho Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 6px;
+  /* Chiều rộng thanh dọc */
+  height: 6px;
+  /* Chiều cao thanh ngang */
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  /* Nền trong suốt */
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  /* Màu đen mờ (20%) */
+  border-radius: 10px;
+  /* Bo tròn */
+  backdrop-filter: blur(4px);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.5);
+  /* Đậm hơn khi di chuột */
+}
+
+/* Dành cho Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+/* --- FIX LỖI KHUNG CHAT --- */
+/* Đảm bảo nội dung Markdown không làm vỡ khung */
+.markdown-body {
+  overflow-x: hidden;
+  /* Ẩn thanh cuộn ngang thừa */
+  word-wrap: break-word;
+  /* Tự xuống dòng nếu từ quá dài */
+  max-width: 100%;
+}
+
+.markdown-body p {
+  margin-bottom: 0.5rem;
+}
+
+.markdown-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+  /* Cho phép cuộn ngang code block nếu cần */
+  border-radius: 8px;
+}
+
+/* Class tùy chỉnh cho thanh cuộn trong ChatView */
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  /* Màu sáng hơn chút trên nền tối */
+}
+
+.theme-light .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+}
